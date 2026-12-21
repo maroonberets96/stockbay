@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockBay</title>
+<link rel="stylesheet" href="app.css">
+<script>
+  // apply the remembered theme before first paint, so there's no flash
+  try {
+    const t = localStorage.getItem("theme") || "system";
+    const dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="logo-light" src="logo.png" alt="StockBay">
+      <img class="logo-dark" src="logo-dark.png" alt="StockBay">
+      <div class="brand-app"><span class="brand-mark"></span>Stock Room</div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-page="stock" data-view="all">
+        <svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+        Stock <span class="count" id="nav-all"></span>
+      </button>
+      <button class="nav-item" data-page="stock" data-view="low">
+        <svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        Low stock <span class="count" id="nav-low"></span>
+      </button>
+      <button class="nav-item" data-page="activity">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Activity
+      </button>
+      <button class="nav-item" data-page="take">
+        <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+        Stock-take <span class="count" id="nav-take"></span>
+      </button>
+      <button class="nav-item" data-page="lists">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Locations &amp; lists
+      </button>
+    </nav>
+
+    <div class="nav-label">Tools</div>
+    <nav class="nav">
+      <button class="nav-item" id="nav-labels">
+        <svg viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+        Print labels
+      </button>
+      <button class="nav-item" id="nav-export">
+        <svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg>
+        Export to Excel
+      </button>
+      <button class="nav-item" id="nav-folder">
+        <svg viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        Data folder
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" id="nav-theme">
+        <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-label">Theme</span>
+      </button>
+      <div class="meta" id="meta"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="page" id="page-stock"></section>
+    <section class="page hidden" id="page-activity"></section>
+    <section class="page hidden" id="page-take"></section>
+    <section class="page hidden" id="page-lists"></section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Item"></aside>
+<div class="modal-wrap" id="modal-wrap"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts"></div>
+<div id="print-sheet"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
